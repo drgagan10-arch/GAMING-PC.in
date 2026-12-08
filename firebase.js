@@ -1,72 +1,29 @@
-
-// Shared Firebase module — Firestore only. No Firebase Storage.
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
-
-import { getAnalytics, isSupported } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-analytics.js";
-
+// Public Firebase module: Firestore + App Check only. No login code, no admin code, no Storage, no Analytics.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import { initializeAppCheck, ReCaptchaV3Provider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  doc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  query,
-  where,
-  serverTimestamp,
-  onSnapshot
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
+  getFirestore, collection, addDoc, getDocs, query, where, serverTimestamp, onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCihmEyuxtqj07VlbnENoW1Mg5RCUuHlIY",
-  authDomain: "ai-tool-m.firebaseapp.com",
-  projectId: "ai-tool-m",
-  storageBucket: "ai-tool-m.firebasestorage.app",
-  messagingSenderId: "996677486581",
-  appId: "1:996677486581:web:ead85d45d6f176e04782bc",
-  measurementId: "G-VXY5DZMT3F"
+  apiKey: "AIzaSyBadOsRqciXh05K92md-5LBx9cvBRW1hik",
+  authDomain: "sssss-216b4.firebaseapp.com",
+  projectId: "sssss-216b4",
+  storageBucket: "sssss-216b4.firebasestorage.app",
+  messagingSenderId: "514182002956",
+  appId: "1:514182002956:web:dd436adf06d4228a53b129"
 };
 
-// The only authorized administrator. This is used for the admin screen only;
-// real protection is enforced server-side by firestore.rules (same UID).
-export const ADMIN_UID = "kcYrl8PNXydzKOcxOlqrvPg7yRf2";
+// Paste your reCAPTCHA v3 site key here (setup step F). Safe to be public.
+const RECAPTCHA_SITE_KEY = "YOUR_RECAPTCHA_SITE_KEY";
 
 export const app = initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+if (!RECAPTCHA_SITE_KEY.startsWith("YOUR_")) {
+  try {
+    initializeAppCheck(app, { provider: new ReCaptchaV3Provider(RECAPTCHA_SITE_KEY), isTokenAutoRefreshEnabled: true });
+  } catch (e) { console.warn("App Check not started:", e); }
+}
 
 export const db = getFirestore(app);
-
-// Analytics is optional.
-isSupported()
-  .then((ok) => {
-    if (ok) getAnalytics(app);
-  })
-  .catch(() => {});
-
-export {
-  signInWithEmailAndPassword,
-  signOut,
-  onAuthStateChanged,
-  collection,
-  addDoc,
-  getDocs,
-  doc,
-  setDoc,
-  updateDoc,
-  deleteDoc,
-  query,
-  where,
-  serverTimestamp,
-  onSnapshot
-};
+export { collection, addDoc, getDocs, query, where, serverTimestamp, onSnapshot };
